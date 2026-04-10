@@ -1,0 +1,20 @@
+<div class="app">
+
+  <!-- Navigation Bar -->
+  <nav>
+    <span class="brand">OrderFlow</span>
+    <button (click)="activePage = 'login'"      [class.active]="activePage === 'login'">Login</button>
+    <button (click)="activePage = 'products'"   [class.active]="activePage === 'products'">Products</button>
+    <button (click)="activePage = 'categories'" [class.active]="activePage === 'categories'">Categories</button>
+    <button (click)="activePage = 'orders'"     [class.active]="activePage === 'orders'">Orders</button>
+  </nav>
+
+  <!-- Pages -->
+  <div class="content">
+    @if (activePage === 'login')      { <app-login></app-login> }
+    @if (activePage === 'products')   { <app-products></app-products> }
+    @if (activePage === 'categories') { <app-categories></app-categories> }
+    @if (activePage === 'orders')     { <app-orders></app-orders> }
+  </div>
+
+</div>

@@ -1,0 +1,24 @@
+<div class="card">
+  <h2>Orders</h2>
+  <button (click)="load()">Load Orders</button>
+
+  @if (error) { <p class="error">{{ error }}</p> }
+
+  @if (orders.length > 0) {
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Customer</th><th>Date</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        @for (o of orders; track o.id) {
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.customerName }}</td>
+            <td>{{ o.orderDate | date:'shortDate' }}</td>
+            <td>{{ o.totalAmount | currency }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
